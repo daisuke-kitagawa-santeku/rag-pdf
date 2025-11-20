@@ -1,0 +1,13 @@
+version: '3.9'
+
+services:
+  rag-app:
+    build: .
+    container_name: rag_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./vectordb:/app/vectordb
+      - ./templates:/app/templates
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
